@@ -6,9 +6,7 @@ This project is built on the [Quectel Pi M2 smart mainboard](https://www.quectel
 
 ![IMU Visualization running on a monitor, with the physical M2 board and MPU6050 held in the foreground](assets/demo_imu_visualization.png)
 
-▶ **[Watch the demo video](assets/demo_imu_visualization.mp4)** (about 48 s)
-
-Updated CAD and photo projection previews: [top](assets/preview_cad_photo_top.png) · [bottom](assets/preview_cad_photo_bottom.png)
+▶ **[Watch the demo video](assets/demo_imu_visualization.mp4)** (about 43 s)
 
 ## 🎯 Features
 

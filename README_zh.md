@@ -6,9 +6,7 @@
 
 ![IMU 可视化在显示器上运行，前景为手持的 M2 开发板和 MPU6050 模块](assets/demo_imu_visualization.png)
 
-▶ **[观看演示视频](assets/demo_imu_visualization.mp4)**（约 48 秒）
-
-CAD 与照片融合后的效果图：[正面](assets/preview_cad_photo_top.png) · [背面](assets/preview_cad_photo_bottom.png)
+▶ **[观看演示视频](assets/demo_imu_visualization.mp4)**（约 43 秒）
 
 ## 🎯 功能特点
 
