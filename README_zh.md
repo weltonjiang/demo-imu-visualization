@@ -6,7 +6,9 @@
 
 ![IMU 可视化在显示器上运行，前景为手持的 M2 开发板和 MPU6050 模块](assets/demo_imu_visualization.png)
 
-▶ **[观看演示视频](https://github.com/user-attachments/assets/d59636b5-fbf6-4957-928f-7d022dbcd1a1)**（约 43 秒）
+▶ **观看演示视频**（约 43 秒）
+
+https://github.com/user-attachments/assets/d59636b5-fbf6-4957-928f-7d022dbcd1a1
 
 ## 🎯 功能特点
 
