@@ -59,6 +59,10 @@
         <div class="stage" id="stage">
           <canvas id="scene-canvas"></canvas>
           <canvas id="horizon-canvas" hidden></canvas>
+          <div class="board-loading" id="board-loading" role="status" aria-live="polite">
+            <span class="board-loading-ring" aria-hidden="true"></span>
+            <span>Loading 3D board</span>
+          </div>
 
           <div class="motion-hud" id="motion-hud" aria-label="Relative motion direction">
             <canvas id="motion-hud-canvas" width="200" height="200"></canvas>
@@ -193,6 +197,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/vendor/three.min.js"></script>
+  <script src="/vendor/GLTFLoader.js"></script>
   <script src="/horizon.js"></script>
   <script src="/chart.js"></script>
   <script src="/scene3d.js"></script>

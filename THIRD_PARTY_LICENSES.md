@@ -1,11 +1,11 @@
 # Third-party components and licenses
 
-This project ships the following third-party file unchanged. It is the only
-vendored component; all Python code uses the standard library.
+This project ships the following third-party JavaScript files. All Python
+runtime code uses the standard library.
 
 ## three.js
 
-- File: `web/vendor/three.min.js`
+- Files: `web/vendor/three.min.js`, `web/vendor/GLTFLoader.js`
 - Version: r140 (see the `@license` header in the file)
 - License: MIT
 - Copyright: Copyright © 2010-2022 Three.js Authors
@@ -33,9 +33,15 @@ SOFTWARE.
 
 ## Board photo
 
-- Files: `web/assets/m2-board-top.png`, `web/assets/m2-board-bottom.png`
+- Files: `web/assets/m2-board-top-aligned.webp`, `web/assets/m2-board-bottom-aligned.webp`
 - Source: photographs of the Quectel Pi M2 board supplied for this demo
-- Use: top and bottom face textures in the 3D view; cropped/alpha-matted from the supplied images
+- Use: surface details projected onto the CAD model, metal finish sampling, and top and bottom face textures in the fallback 3D view; background transparency is generated in the browser only if the CAD model fails to load
+
+## CAD model
+
+- Source: the user-supplied `M2.glb`, exported from the Quectel STEP assembly with FreeCAD
+- Derived asset: `web/assets/qsm610zap-detailed.glb`, with assembly transforms baked and meshes grouped by material
+- Conversion: `scripts/optimize_freecad_glb.py` uses the Python standard library
 
 ## Python dependencies
 

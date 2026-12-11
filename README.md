@@ -8,11 +8,13 @@ This project is built on the [Quectel Pi M2 smart mainboard](https://www.quectel
 
 ▶ **[Watch the demo video](assets/demo_imu_visualization.mp4)** (about 48 s)
 
+Updated CAD and photo projection previews: [top](assets/preview_cad_photo_top.png) · [bottom](assets/preview_cad_photo_bottom.png)
+
 ## 🎯 Features
 
-- **Live 3D attitude**: the default view is top-down; the M2 board follows the fused quaternion; drag with touch or mouse to orbit and double-click to restore the top view
+- **Live 3D attitude**: the default view shows the board at a slight angle; the M2 board follows the fused quaternion; drag with touch or mouse to orbit and double-click to restore the default view
 - **Motion direction arrow**: a deliberate push (horizontal acceleration above 0.7 m/s² for at least 80 ms) captures the heading and shows a full-length amber arrow in the upper-left MOTION indicator for about 0.7 s. The hand's braking stroke is ignored so the arrow does not flip after the board stops, and small nudges or taps are filtered out. This is a relative-motion cue, not absolute positioning
-- **Real board texture**: the M2 top and bottom faces use photos of the actual board, so the 40-pin header, Ethernet, USB, SD card and silkscreen stay recognisable while it rotates
+- **CAD board with real surface detail**: the optimized FreeCAD glTF model includes the physical Type-C and HDMI shells, 40-pin header, Ethernet, USB, SD card and components. The top and bottom board photos are aligned to the mounting holes and projected onto the corresponding CAD surfaces for silkscreen, chip labels and metal finishes. If loading fails, the photo-textured board preview remains available
 - **Artificial horizon**: a dedicated fullscreen attitude indicator with pitch ladder, roll scale and yaw tape for quick reading on a touchscreen
 - **Three-axis readouts and charts**: roll, pitch, yaw, three-axis acceleration, angular rate and temperature, with a 20-second history chart
 - **Bias calibration**: keep the board still for about 2 seconds to measure the three gyro biases; if the board moves, the previous bias is kept and the reason is shown
@@ -117,7 +119,7 @@ The unit assumes the project lives in `~/projects/demo-imu-visualization`; adjus
 
 The left side is the 3D board or artificial horizon stage, the right side holds Euler angles, sensor values, controls and hardware information, and the bottom shows the 20-second attitude chart. All UI text and status messages are English so the same page works on the touchscreen and on a PC.
 
-- **Observe the attitude**: the default view is top-down. Tilt or rotate the board slowly; the 3D board follows the fused orientation. Move the board and the amber arrow in the upper-left MOTION indicator points in the movement direction; the board itself stays centred. Drag to orbit and double-click to restore the top view
+- **Observe the attitude**: the default view is slightly angled to show component height. Tilt or rotate the board slowly; the 3D board follows the fused orientation. Move the board and the amber arrow in the upper-left MOTION indicator points in the movement direction; the board itself stays centred. Drag to orbit and double-click to restore the default view
 - **Switch views**: use `3D board` and `Horizon` in the stage header. The horizon view includes a pitch ladder, roll scale and yaw tape
 - **Calibrate the gyro**: place the board flat and still, then click `Calibrate`. It takes about 2 seconds and shows Calibrating; if motion is detected, the measurement is not applied
 - **Reset yaw**: click `Reset yaw` to make the current heading zero. Roll and pitch keep their gravity reference. Yaw is a compass heading (`000–360°`, clockwise positive) and drifts slowly without a magnetometer, so reset it whenever needed
@@ -125,7 +127,7 @@ The left side is the 3D board or artificial horizon stage, the right side holds 
 - **View from a PC**: open the printed `http://<board-ip>:8081/` on the same LAN; the page is identical to the touchscreen
 - **First start**: the program performs a still calibration and records the current pose as the level reference. If the board is moving at that moment the page reports an uncertain calibration; keep it still and click `Calibrate` manually
 - **Mounting**: startup calibration also records the sensor mounting rotation and normalizes the 1 g magnitude, so an inverted or tilted module still starts as a level, upright board
-- **About the 3D model**: the M2 board uses top and bottom photo textures of the real board. The MPU6050 is an external sensor and is not drawn as an extra module or jumper wires in the 3D view; the orientation and relative translation come from it. The translation is shown as a relative-motion arrow, not absolute positioning or a mechanical drawing
+- **About the 3D model**: the browser loads `web/assets/qsm610zap-detailed.glb`, optimized from the supplied FreeCAD `M2.glb`, and projects the top and bottom photos onto its horizontal surfaces. The complete GLB supplies the Type-C and HDMI shells; the renderer retains blue USB 3.0 tongues, dark socket recesses and contacts, and the USB metal photo finish on the Type-C and HDMI top surfaces. The optimizer preserves the 40-pin header's black housing and metallic pins. Run `python3 scripts/optimize_freecad_glb.py /path/to/M2.glb` to rebuild the model; the script uses Python's standard library. The photo-textured board is the loading fallback. The MPU6050 is an external sensor and is not drawn as an extra module or jumper wires in the 3D view; the orientation and relative translation come from it. The translation is shown as a relative-motion arrow, not absolute positioning
 
 ### Protocol summary
 
@@ -176,10 +178,11 @@ demo-imu-visualization/
 │   ├── scene3d.js                 # Three.js board scene and orbit camera
 │   ├── horizon.js                 # artificial horizon and yaw tape
 │   ├── chart.js                   # 20-second three-row attitude chart
-│   ├── assets/m2-board-top.png    # M2 board top photo texture (UI)
-│   ├── assets/m2-board-bottom.png # M2 board bottom photo texture (UI)
-│   └── vendor/three.min.js        # three.js r140 (MIT)
+│   ├── assets/qsm610zap-detailed.glb  # browser-ready complete CAD mesh
+│   ├── assets/m2-board-*-aligned.webp  # top and bottom CAD photo projection
+│   └── vendor/                    # three.js r140 and GLTFLoader (MIT)
 ├── scripts/
+│   ├── optimize_freecad_glb.py    # FreeCAD GLB optimization
 │   ├── preflight.sh               # read-only self-check
 │   ├── show_access_url.sh         # print LAN access URLs
 │   ├── start_kiosk.sh             # Chromium touchscreen fullscreen launcher
@@ -191,7 +194,7 @@ demo-imu-visualization/
 ├── requirements.txt               # no third-party runtime dependencies
 ├── README.md                      # English documentation (this file)
 ├── README_zh.md                   # Chinese documentation
-└── THIRD_PARTY_LICENSES.md        # three.js license
+└── THIRD_PARTY_LICENSES.md        # three.js licenses
 ```
 
 ## 📚 More documentation

@@ -19,7 +19,7 @@ from . import VERSION, netinfo
 from .config import WEB_DIR
 
 _ASSET_CACHE: Dict[str, Tuple[bytes, Optional[bytes], str, str]] = {}
-_COMPRESSIBLE = ("text/", "application/javascript", "application/json", "image/svg+xml")
+_COMPRESSIBLE = ("text/", "application/javascript", "application/json", "image/svg+xml", "model/gltf-binary")
 
 _STATIC_FILES = {
     "/": "index.html",
@@ -30,13 +30,17 @@ _STATIC_FILES = {
     "/horizon.js": "horizon.js",
     "/chart.js": "chart.js",
     "/vendor/three.min.js": "vendor/three.min.js",
-    "/assets/m2-board-top.png": "assets/m2-board-top.png",
-    "/assets/m2-board-bottom.png": "assets/m2-board-bottom.png",
+    "/vendor/GLTFLoader.js": "vendor/GLTFLoader.js",
+    "/assets/qsm610zap-detailed.glb": "assets/qsm610zap-detailed.glb",
+    "/assets/m2-board-top-aligned.webp": "assets/m2-board-top-aligned.webp",
+    "/assets/m2-board-bottom-aligned.webp": "assets/m2-board-bottom-aligned.webp",
 }
 
 mimetypes.add_type("application/javascript", ".js")
 mimetypes.add_type("text/css", ".css")
 mimetypes.add_type("image/svg+xml", ".svg")
+mimetypes.add_type("model/gltf-binary", ".glb")
+mimetypes.add_type("image/webp", ".webp")
 
 
 def _load_asset(path: Path, key: str) -> Tuple[bytes, Optional[bytes], str, str]:

@@ -471,6 +471,41 @@ button {
   z-index: 1;
 }
 
+.board-loading {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: rgba(172, 213, 237, 0.88);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.board-loading[hidden],
+.horizon-view .board-loading {
+  display: none;
+}
+
+.board-loading-ring {
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(70, 216, 255, 0.15);
+  border-top-color: rgba(70, 216, 255, 0.85);
+  border-radius: 50%;
+  animation: board-loading-spin 1s linear infinite;
+}
+
+@keyframes board-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
 .motion-hud {
   position: absolute;
   z-index: 3;
